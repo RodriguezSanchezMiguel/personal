@@ -1,0 +1,314 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+
+    font-family: Arial, Helvetica, sans-serif;
+    background: #05070d;
+    color: white;
+    overflow: hidden;
+
+}
+
+header{
+
+    width: 100%;
+    padding: 15px;
+
+    text-align: center;
+
+    background: #0d1b2a;
+    border-bottom: 2px solid #1b263b;
+
+}
+
+header h1{
+
+    font-size: 2rem;
+    color: #4cc9f0;
+
+}
+
+header p{
+
+    margin-top: 5px;
+    color: #d9d9d9;
+
+}
+
+main{
+
+    display: flex;
+
+    width: 100%;
+
+    height: calc(100vh - 95px);
+
+}
+
+#escena{
+
+    flex: 3;
+
+    position: relative;
+
+    background: black;
+
+}
+
+#contenedorThree{
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+canvas{
+
+    display: block;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+}
+
+#panel{
+
+    flex: 1;
+
+    background: rgba(12,20,35,.95);
+
+    border-left: 2px solid #1b263b;
+
+    padding: 15px;
+
+    overflow-y: auto;
+
+}
+
+#panel h2{
+
+    color: #4cc9f0;
+
+    margin-bottom: 15px;
+
+}
+
+
+#panel button{
+
+    width: 100%;
+
+    padding: 10px 6px;
+
+    margin-bottom: 0;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #1d3557;
+
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+#botonesEventos{
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+}
+
+#panel button:hover{
+
+    background: #4cc9f0;
+
+    color: black;
+
+}
+
+#panel p{
+
+    margin: 10px 0;
+
+    font-size: 15px;
+
+}
+
+#panel strong{
+
+    color: #4cc9f0;
+
+}
+
+
+hr{
+
+    margin: 20px 0;
+
+    border: 1px solid #2d4059;
+
+}
+
+#panel{
+
+    border-left: 2px solid #4cc9f0;
+
+    box-shadow: 0 0 20px rgba(76,201,240,.2);
+
+    padding: 20px;
+
+}
+
+html,
+    body{
+        width: 100%;
+        height: 100%;
+    }
+
+    body{
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header{
+        flex: 0 0 auto;
+        padding: clamp(10px, 1.5vh, 15px);
+    }
+
+    header h1{
+        font-size: clamp(1.1rem, 3vw, 2rem);
+    }
+
+    header p{
+        font-size: clamp(.8rem, 1.6vw, 1rem);
+    }
+
+    main{
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 0;
+    }
+
+    #escena,
+    #contenedorThree{
+        min-width: 0;
+        min-height: 0;
+    }
+
+    #escena{
+        flex: 1 1 0;
+    }
+
+    #panel{
+        flex: 0 0 clamp(270px, 30vw, 360px);
+        min-width: 0;
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #panel button{
+        min-height: 44px;
+        padding: 8px;
+        font-size: clamp(12px, 1.2vw, 15px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    #panel p{
+        line-height: 1.45;
+    }
+
+    canvas{
+        touch-action: none;
+    }
+
+    @media screen and (min-width: 1200px){
+        main{
+            flex-direction: column;
+        }
+
+        #escena{
+            flex: 0 0 50%;
+            width: 100%;
+            height: auto;
+        }
+
+        #panel{
+            flex: 1 1 0;
+            width: 100%;
+            height: auto;
+            border-left: none;
+            border-top: 2px solid #4cc9f0;
+        }
+
+        #botonesEventos{
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    @media screen and (max-width: 767px){
+        main{
+            flex-direction: column;
+        }
+
+        #escena{
+            flex: 0 0 45%;
+            width: 100%;
+            min-height: 160px;
+        }
+
+        #panel{
+            flex: 1 1 0;
+            width: 100%;
+            border-left: none;
+            border-top: 2px solid #4cc9f0;
+        }
+    }
+
+    @media screen and (max-width: 359px){
+        #botonesEventos{
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1199px) and (orientation: portrait){
+        main{
+            flex-direction: column;
+        }
+
+        #escena{
+            flex: 0 0 45%;
+            width: 100%;
+            height: auto;
+        }
+
+        #panel{
+            flex: 1 1 0;
+            width: 100%;
+            border-left: none;
+            border-top: 2px solid #4cc9f0;
+        }
+
+        #botonesEventos{
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
